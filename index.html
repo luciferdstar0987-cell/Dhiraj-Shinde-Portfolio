@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dhiraj Shinde — Video Editor &amp; Content Creator</title>
+  <meta name="description" content="Portfolio of Dhiraj Shinde, a Video Editor &amp; Content Creator crafting high-retention reels, training visuals, and promotional videos.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Open Graph / Social Sharing Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dhiraj Shinde — Video Editor &amp; Content Creator">
+  <meta property="og:description" content="Crafting high-retention reels, training visuals, and brand stories.">
+  <meta property="og:image" content="https://i.ytimg.com/vi/3MkP3bzlChA/hqdefault.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dhiraj Shinde — Video Editor &amp; Content Creator">
+  <meta name="twitter:description" content="Crafting high-retention reels, training visuals, and brand stories.">
+  <meta name="twitter:image" content="https://i.ytimg.com/vi/3MkP3bzlChA/hqdefault.jpg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        var theme = saved === "light" || saved === "dark" ? saved : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Dhiraj Shinde Home">
+        <span class="brand-mark" aria-hidden="true">▶</span>
+        <span class="brand-text">Dhiraj Shinde</span>
+      </a>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Switch to light mode"
+          title="Toggle dark or light mode"
+        >
+          <span class="theme-icon" aria-hidden="true">☀️</span>
+          <span class="theme-label">Light</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#services">Services</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. HERO -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Video Editor &amp; Content Creator</p>
+          <h1 class="hero-title">Dhiraj Shinde</h1>
+          <p class="hero-tagline" id="hero-tagline">
+            Crafting high-retention reels, training visuals, and brand stories.
+          </p>
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">View My Work</a>
+            <a href="#contact" class="btn btn-ghost">Contact Me</a>
+          </div>
+        </div>
+
+        <div class="hero-reel-wrap reveal">
+          <div class="reel-frame" id="showreel-frame">
+            <img
+              src="https://i.ytimg.com/vi/3MkP3bzlChA/hqdefault.jpg"
+              alt="Dhiraj Shinde showreel poster"
+              class="reel-poster"
+              loading="eager"
+            >
+            <div id="showreel-embed" class="reel-embed" aria-label="Showreel video player"></div>
+            <div class="reel-badge">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Showreel
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. WORK -->
+    <section id="work" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">Selected Projects</p>
+            <h2 class="section-title">Work</h2>
+          </div>
+          <div class="work-controls">
+            <div
+              id="work-filters"
+              class="filter-bar"
+              role="tablist"
+              aria-label="Filter projects by category"
+            ></div>
+            <button
+              type="button"
+              id="toggle-upload-btn"
+              class="btn btn-ghost btn-sm"
+              aria-expanded="false"
+              aria-controls="upload-panel"
+              hidden
+            >
+              + Add Video
+            </button>
+          </div>
+        </div>
+
+        <!-- Add Video Panel (Drag & Drop + Link) -->
+        <div id="upload-panel" class="upload-panel" hidden>
+          <div class="upload-panel-head">
+            <div>
+              <h3 class="upload-panel-title">Add a Video to Portfolio</h3>
+              <p class="upload-panel-note">
+                Drag &amp; drop a video file or paste a YouTube / Shorts / MP4 link. Link projects persist in this browser; use <strong>Copy projects.js Block</strong> to publish permanently.
+              </p>
+            </div>
+            <button
+              type="button"
+              id="close-upload-btn"
+              class="modal-close"
+              aria-label="Close add video panel"
+            >
+              &times;
+            </button>
+          </div>
+
+          <form id="add-video-form" class="upload-form">
+            <div class="upload-mode-tabs" role="tablist" aria-label="Video source type">
+              <button type="button" class="filter-btn is-active" data-source-mode="file" aria-selected="true">
+                Drag &amp; Drop / File
+              </button>
+              <button type="button" class="filter-btn" data-source-mode="link" aria-selected="false">
+                Paste Video Link
+              </button>
+            </div>
+
+            <div id="source-file-wrap" class="source-wrap">
+              <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Drag and drop a video file here or click to browse">
+                <input
+                  type="file"
+                  id="video-file-input"
+                  accept="video/mp4,video/webm,video/quicktime,video/*"
+                  hidden
+                >
+                <p class="drop-zone-title">Drag &amp; drop your video here</p>
+                <p class="drop-zone-sub">MP4, WebM, or MOV &mdash; or <span class="drop-browse">browse files</span></p>
+                <p id="selected-file-name" class="selected-file-name" hidden></p>
+              </div>
+            </div>
+
+            <div id="source-link-wrap" class="source-wrap" hidden>
+              <label class="field-label" for="input-video-url">Video Link (YouTube, Shorts, or MP4 URL)</label>
+              <input
+                type="url"
+                id="input-video-url"
+                class="text-input"
+                placeholder="https://www.youtube.com/shorts/... or https://..."
+              >
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label class="field-label" for="input-title">Project Title *</label>
+                <input type="text" id="input-title" class="text-input" placeholder="e.g. Drip Irrigation Reel" required>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="input-role">Your Role</label>
+                <input type="text" id="input-role" class="text-input" placeholder="e.g. Video Editor &amp; Motion Designer">
+              </div>
+
+              <div class="field field-full">
+                <label class="field-label" for="input-goal">One-line Goal *</label>
+                <input type="text" id="input-goal" class="text-input" placeholder="e.g. Educate farmers on water-saving irrigation" required>
+              </div>
+
+              <div class="field">
+                <span class="field-label">Categories (select one or more) *</span>
+                <div class="checkbox-group" id="input-tags">
+                  <label class="check-pill"><input type="checkbox" value="Reels" checked> Reels</label>
+                  <label class="check-pill"><input type="checkbox" value="Promotional"> Promotional</label>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="input-orientation">Video Orientation</label>
+                <select id="input-orientation" class="text-input">
+                  <option value="9:16" selected>9:16 (Vertical Reel / Short)</option>
+                  <option value="16:9">16:9 (Horizontal / Landscape)</option>
+                </select>
+              </div>
+
+              <div class="field field-full">
+                <label class="field-label" for="input-thumb-url">Thumbnail URL (optional &mdash; auto-detected for YouTube &amp; dropped videos)</label>
+                <input type="text" id="input-thumb-url" class="text-input" placeholder="https://... or thumbnails/my-thumb.jpg">
+              </div>
+            </div>
+
+            <div class="upload-actions">
+              <button type="submit" class="btn btn-primary">Add to Portfolio</button>
+              <button type="button" id="copy-snippet-btn" class="btn btn-ghost">Copy projects.js Block</button>
+              <span id="upload-feedback" class="upload-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+
+        <div id="projects-panels" class="projects-panels" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT -->
+    <section id="about" class="section section-alt">
+      <div class="container about-grid">
+        <div class="reveal">
+          <p class="section-kicker">Background</p>
+          <h2 class="section-title">About Me</h2>
+        </div>
+        <div class="about-body reveal">
+          <p>
+            I'm Dhiraj Shinde, a Video Editor &amp; Content Creator focused on turning raw footage into clear, engaging stories for social media and brands.
+          </p>
+          <p>
+            During my video editing and content creation internship at
+            <strong>Kryzen Biotech Private Limited</strong>,
+            I gained hands-on experience shaping short-form reels, training explainers, and promotional cuts built for viewer retention.
+          </p>
+          <p>
+            Whether it's a fast-paced vertical reel or a product showcase, I combine clean pacing, readable captions, and purposeful sound design to help every frame land.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SKILLS & TOOLS -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">Toolkit</p>
+            <h2 class="section-title">Skills &amp; Tools</h2>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <h3>Adobe Premiere Pro</h3>
+            <p>Timeline assembly, pacing, multi-cam cuts, audio balancing, and final exports.</p>
+          </article>
+          <article class="skill-card reveal">
+            <h3>After Effects</h3>
+            <p>Motion graphics, kinetic typography, clean callouts, and visual polish.</p>
+          </article>
+          <article class="skill-card reveal">
+            <h3>CapCut Pro</h3>
+            <p>Rapid short-form edits, dynamic captions, beat-synced reels, and social templates.</p>
+          </article>
+          <article class="skill-card reveal">
+            <h3>Adobe Photoshop</h3>
+            <p>High-contrast thumbnails, title cards, cutouts, and social visual assets.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SERVICES -->
+    <section id="services" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">What I Offer</p>
+            <h2 class="section-title">Services</h2>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <span class="service-num" aria-hidden="true">01</span>
+            <h3>Reels</h3>
+            <p>Scroll-stopping 9:16 vertical edits tailored for Instagram Reels and YouTube Shorts.</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-num" aria-hidden="true">02</span>
+            <h3>Short-Form Editing</h3>
+            <p>Tight hooks, story-driven pacing, and sound design built to hold attention.</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-num" aria-hidden="true">03</span>
+            <h3>Captions</h3>
+            <p>Clean, readable, animated subtitles that boost accessibility and watch time.</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-num" aria-hidden="true">04</span>
+            <h3>Promotional Videos</h3>
+            <p>Training showcases and brand promos structured to drive enquiries and action.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT -->
+    <section id="contact" class="section">
+      <div class="container contact-box reveal">
+        <p class="section-kicker">Let's Collaborate</p>
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="contact-sub">
+          Have footage ready or planning your next reel? Reach out via email, WhatsApp, or Instagram.
+        </p>
+
+        <div class="contact-actions" id="contact-actions">
+          <a id="contact-email" href="mailto:dhiraj862000@gmail.com" class="btn btn-primary">
+            Email: dhiraj862000@gmail.com
+          </a>
+          <a
+            id="contact-whatsapp"
+            href="https://wa.me/918390329596"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-ghost"
+          >
+            WhatsApp: +91 8390329596
+          </a>
+          <a
+            id="contact-instagram"
+            href="https://www.instagram.com/dhirajshinde4818/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-ghost"
+          >
+            Instagram: @dhirajshinde4818
+          </a>
+          <a
+            id="contact-linkedin"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-ghost"
+            hidden
+          >
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Dhiraj Shinde. All rights reserved.</p>
+      <a href="#top" class="back-to-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- VIDEO POPUP MODAL -->
+  <div
+    id="video-modal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title" class="modal-title"></h2>
+          <p id="modal-meta" class="modal-meta"></p>
+        </div>
+        <button
+          type="button"
+          id="modal-close"
+          class="modal-close"
+          aria-label="Close video player"
+        >
+          &times;
+        </button>
+      </div>
+      <div id="modal-player-wrap" class="modal-player-wrap"></div>
+      <p id="modal-goal" class="modal-goal"></p>
+    </div>
+  </div>
+
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
